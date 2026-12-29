@@ -1,5 +1,4 @@
 import User from '../models/user.js';
-import user from '../models/user.js';
 
 export const getMyProfile = async(req, res, next) =>{
     try{
