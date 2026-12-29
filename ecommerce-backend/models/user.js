@@ -18,6 +18,12 @@ const userSchema = new mongoose.Schema(
         
         password: {
             type: String,
+            required: true,
+            select: false
+        },
+        
+        role: {
+            type: String,
             enum: ["user", "admin"],
             default: "user"
         },
@@ -33,10 +39,11 @@ const userSchema = new mongoose.Schema(
             trim: true,
             default: ""
         }
+
     },
     {timestamps: true}
 );
 
-const user = mongoose.model("User", userSchema);
+const User = mongoose.model("User", userSchema);
 
 export default User;
