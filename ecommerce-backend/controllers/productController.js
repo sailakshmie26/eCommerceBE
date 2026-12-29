@@ -38,10 +38,10 @@ export const getProducts = async (req, res, next) =>{
             }
         }
 
-        const allowedSortFields = ["name", "price", "cretedAt"];
+        const allowedSortFields = ["name", "price", "createdAt"];
 
         if(!allowedSortFields.includes(sortBy)){
-            return resizeBy.status(400).json({
+            return res.status(400).json({
                 success: false,
                 message: "Invalid sorting field."
             });

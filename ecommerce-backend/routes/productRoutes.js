@@ -1,7 +1,7 @@
 import express from "express";
 import { getProducts, getProductById, createProduct, updateProduct, 
-    deleteProduct } from "../controllers/productController";
-import { verifyToken, authorizeRoles } from "../middleware/authMiddleware";
+    deleteProduct } from "../controllers/productController.js";
+import { verifyToken, authorizeRoles } from "../middleware/authMiddleware.js";
 import { body, validationResult } from "express-validator";
 
 const router = express.Router();
