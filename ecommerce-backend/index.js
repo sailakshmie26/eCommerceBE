@@ -3,6 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import connectDB from "./config/dbConnection.js";
 import authenticationRoutes from "./routes/authenticationRoutes.js"
+import errorHandler from "./middleware/errorHandler.js";
 
 dotenv.config();
 
@@ -19,6 +20,7 @@ app.get("/", (req, res) =>{
 })
 
 app.use("/api/auth", authenticationRoutes)
+app.use(errorHandler);
 
 
 const PORT = process.env.PORT || 5000;
