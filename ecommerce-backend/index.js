@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import connectDB from "./config/dbConnection.js";
 import authenticationRoutes from "./routes/authenticationRoutes.js"
 import errorHandler from "./middleware/errorHandler.js";
+import productRoutes from "./routes/productRoutes.js"
 
 dotenv.config();
 
@@ -20,6 +21,7 @@ app.get("/", (req, res) =>{
 })
 
 app.use("/api/auth", authenticationRoutes)
+app.use("/api/products", productRoutes)
 app.use(errorHandler);
 
 

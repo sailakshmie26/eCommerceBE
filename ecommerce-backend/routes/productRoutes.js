@@ -3,7 +3,6 @@ import { getProducts, getProductById, createProduct, updateProduct,
     deleteProduct } from "../controllers/productController";
 import { verifyToken, authorizeRoles } from "../middleware/authMiddleware";
 import { body, validationResult } from "express-validator";
-import { verify } from "jsonwebtoken";
 
 const router = express.Router();
 
@@ -27,8 +26,7 @@ router.post("/", verifyToken, authorizeRoles("admin"),
     body("stock").isInt({min:0})
     .withMessage("Stock must be a non-negative integer.")
 ],
-(req,res,next)=>{
-    import("express-validator").then(({validationResult}) => {
+(req,res,next)=>{   
         const errors = validationResult(req);
 
         if(!errors.isEmpty()){
@@ -38,7 +36,7 @@ router.post("/", verifyToken, authorizeRoles("admin"),
             });
         }
         createProduct(req,res,next);
-    }).catch(next);
+   
  }
 );
 
