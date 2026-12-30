@@ -6,6 +6,7 @@ import authenticationRoutes from "./routes/authenticationRoutes.js"
 import errorHandler from "./middleware/errorHandler.js";
 import productRoutes from "./routes/productRoutes.js";
 import userProfileRoutes from "./routes/userProfileRoutes.js"
+import orderRoutes from "./routes/orderRoutes.js"
 
 dotenv.config();
 
@@ -24,6 +25,7 @@ app.get("/", (req, res) =>{
 app.use("/api/auth", authenticationRoutes)
 app.use("/api/products", productRoutes)
 app.use("/api/users", userProfileRoutes)
+app.use("/api/orders", orderRoutes)
 app.use(errorHandler);
 
 

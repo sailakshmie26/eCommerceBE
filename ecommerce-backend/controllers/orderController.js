@@ -170,7 +170,7 @@ export const getOrderById = async(req, res, next )=>{
 
 export const updateOrder = async (req, res, next) => {
     try{
-        const {status} = req,body;
+        const {status} = req.body;
 
         const allowedStatuses = [
             "pending",
