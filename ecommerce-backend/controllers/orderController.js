@@ -243,7 +243,7 @@ export const deleteOrder = async (req, res, next) =>{
             });
         }
 
-        for(const item of items){
+        for(const item of order.items){
             await Product.findByIdAndUpdate(
                 item.product,
                 {$inc: {stock: item.quantity}}
